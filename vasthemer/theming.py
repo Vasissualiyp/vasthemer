@@ -1,14 +1,8 @@
-
 import matplotlib.pyplot as plt
-import numpy as np
 import json
 import os
-from IPython.display import display
 
-# Updated path to match the JSON file we created
-colors_file = os.path.expanduser("~/.stylix-colors.json")
-
-def load_stylix_colors():
+def load_stylix_colors(colors_file):
     with open(colors_file, 'r') as f:
         return json.load(f)
 
@@ -19,8 +13,9 @@ class PltTheme():
         self.secondcolor = secondcolor
         self.bgcolor = bgcolor
 
-def set_theme(theme_name):
-    colors = load_stylix_colors()
+def set_theme(theme_name, colors_filepath="~/.stylix-colors.json"):
+    colors_file = os.path.expanduser(colors_filepath)
+    colors = load_stylix_colors(colors_file)
     
     # Stylix mapping: 
     # base00 = Background, base05 = Foreground, base08 = Red/Accent
